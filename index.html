@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Al-Maliki – IT Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #222222;
+    --accent: #00e5a0;
+    --accent-dim: #00e5a020;
+    --text: #f0f0f0;
+    --muted: #888;
+    --tag-bg: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 7rem 0 5rem;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS BAR */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 4rem 0;
+    overflow: hidden;
+  }
+
+  .stat {
+    background: var(--surface);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* SECTION */
+  section { padding: 5rem 0; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PROJECT CARDS */
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .project-card:hover { border-color: var(--accent); }
+
+  .project-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .project-title-area h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .project-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.2);
+    white-space: nowrap;
+  }
+
+  .project-body {
+    padding: 1.5rem 2rem;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .what-i-did {
+    margin-bottom: 1.5rem;
+  }
+
+  .what-i-did h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .did-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .did-list li {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .did-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0d0d0d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #aaa;
+    margin: 1rem 0;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+
+  .code-block .cmd { color: var(--accent); }
+  .code-block .comment { color: #555; }
+
+  /* TECH TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  .skill-group h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .skill-list li {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 600px) {
+    .about-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.2rem; }
+    .project-header { flex-direction: column; }
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-text strong { color: var(--text); }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .timeline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .timeline-content {
+    font-size: 13px;
+  }
+
+  .timeline-content strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .timeline-content span {
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3rem;
+    text-align: center;
+  }
+
+  .contact-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-box p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 0;
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-cta { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <span class="nav-logo">ali@portfolio:~$</span>
+    <ul class="nav-links">
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">IT Portfolio · 2026</div>
+    <h1>Ali<br><span>Al-Maliki</span></h1>
+    <p class="hero-sub">
+      Quereinsteiger mit abgeschlossenem IHK-Abschluss (84 Punkte) und praktischer Erfahrung in Cloud-Infrastruktur, Linux-Administration und IT-Support. Ziel: Ausbildung zum Fachinformatiker für Systemintegration.
+    </p>
+    <div class="hero-cta">
+      <a href="#projekte" class="btn btn-primary">Projekte ansehen</a>
+      <a href="mailto:almaliki.a@outlook.com" class="btn btn-outline">Kontakt aufnehmen</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-number">84</span>
+      <span class="stat-label">IHK Punkte</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">2</span>
+      <span class="stat-label">Cloud Projekte</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Sprachen</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">AWS</span>
+      <span class="stat-label">Zertifikat · 2026</span>
+    </div>
+  </div>
+
+  <!-- PROJEKTE -->
+  <section id="projekte">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Projekte</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- PROJECT 1: ATLAS -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title-area">
+          <h3>Atlas – Persönlicher KI-Agent auf AWS</h3>
+          <span class="project-subtitle">AWS EC2 · Python · Telegram · Notion API · Groq LLM</span>
+        </div>
+        <span class="project-badge">Live auf EC2 · 24/7</span>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Eigenständig konzipierter und deployeter KI-Assistent auf einer AWS EC2-Instanz. Atlas läuft rund um die Uhr in der Cloud, kommuniziert über Telegram, verwaltet Aufgaben in Notion und sendet jeden Morgen um 8 Uhr automatisch ein Tagesbriefing.
+        </p>
+
+        <div class="what-i-did">
+          <h4>Was ich selbst umgesetzt habe</h4>
+          <ul class="did-list">
+            <li>EC2-Instanz (Amazon Linux 2023, t2.micro) von Grund auf konfiguriert</li>
+            <li>SSH-Zugriff eingerichtet und Server vollständig per Terminal verwaltet</li>
+            <li>Drei externe APIs selbst integriert: Telegram BotFather, Groq Console, Notion</li>
+            <li>Systemd-Service konfiguriert für automatischen Neustart nach Serverreboots</li>
+            <li>Secrets sicher in .env-Datei verwaltet, nie im Code exponiert</li>
+            <li>Reale Fehler selbst debuggt: API-Versionskonflikte, .env-Formatierung, DB-Spaltennamen</li>
+          </ul>
+        </div>
+
+        <div class="code-block">
+<span class="comment"># systemd service – Atlas läuft unabhängig vom Terminal</span>
+<span class="cmd">sudo systemctl enable atlas</span>
+<span class="cmd">sudo systemctl start atlas</span>
+<span class="cmd">sudo systemctl status atlas</span>
+<span class="comment">● atlas.service - Atlas AI Agent</span>
+<span class="comment">   Active: active (running) since ...</span>
+        </div>
+
+        <div class="tags">
+          <span class="tag">AWS EC2</span>
+          <span class="tag">Amazon Linux 2023</span>
+          <span class="tag">Python 3.9</span>
+          <span class="tag">systemd</span>
+          <span class="tag">SSH</span>
+          <span class="tag">Telegram API</span>
+          <span class="tag">Groq / Llama 3</span>
+          <span class="tag">Notion API</span>
+          <span class="tag">.env / Secrets</span>
+          <span class="tag">IAM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: HELPDESK -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title-area">
+          <h3>IT-Helpdesk Troubleshooting – Praxisdokumentation</h3>
+          <span class="project-subtitle">Windows 10 VM · PowerShell · CMD · Active Directory</span>
+        </div>
+        <span class="project-badge">3 Tickets dokumentiert</span>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          Strukturierte Dokumentation der drei häufigsten Helpdesk-Szenarien, nachgestellt in einer Windows 10 VM. Ziel war es, typische Fehlerbilder zu üben und reproduzierbare Lösungswege zu entwickeln – so wie es im echten IT-Support erwartet wird.
+        </p>
+
+        <div class="what-i-did">
+          <h4>Dokumentierte Szenarien</h4>
+          <ul class="did-list">
+            <li><strong>Ticket #1 – Passwort-Reset & gesperrtes Konto:</strong> PowerShell (Get-LocalUser, Enable-LocalUser) und ADUC-Workflow für Domänenkonten</li>
+            <li><strong>Ticket #2 – Netzwerkdrucker offline:</strong> Print-Spooler-Diagnose via services.msc, Ping auf Drucker-IP, TCP/IP-Neuinstallation</li>
+            <li><strong>Ticket #3 – Kein Internet:</strong> ipconfig /release /renew, DNS-Flush, APIPA-Erkennung, manueller DNS-Fallback</li>
+          </ul>
+        </div>
+
+        <div class="code-block">
+<span class="comment"># Ticket #1 – Konto entsperren (PowerShell)</span>
+<span class="cmd">Get-LocalUser -Name "Benutzername"</span>
+<span class="cmd">Enable-LocalUser -Name "Benutzername"</span>
+<br>
+<span class="comment"># Ticket #3 – IP erneuern & DNS flushen</span>
+<span class="cmd">ipconfig /release && ipconfig /renew</span>
+<span class="cmd">ipconfig /flushdns</span>
+        </div>
+
+        <div class="tags">
+          <span class="tag">Windows 10 VM</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">CMD</span>
+          <span class="tag">Active Directory (ADUC)</span>
+          <span class="tag">services.msc</span>
+          <span class="tag">DNS</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">Print Spooler</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Skills</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Cloud</h4>
+        <ul class="skill-list">
+          <li>AWS EC2</li>
+          <li>AWS S3 + CloudFront</li>
+          <li>IAM / Policies</li>
+          <li>AWS CCP (in Vorbereitung)</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Linux</h4>
+        <ul class="skill-list">
+          <li>SSH / Key Management</li>
+          <li>systemd Services</li>
+          <li>Paketverwaltung (dnf/pip)</li>
+          <li>Dateisystem & Berechtigungen</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Windows / Support</h4>
+        <ul class="skill-list">
+          <li>Active Directory (ADUC)</li>
+          <li>PowerShell Grundlagen</li>
+          <li>Netzwerkdiagnose (ipconfig, ping)</li>
+          <li>Print Spooler / Treiber</li>
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h4>Sprachen</h4>
+        <ul class="skill-list">
+          <li>Deutsch – C1/C2</li>
+          <li>Englisch – C1</li>
+          <li>Arabisch – Muttersprache</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section id="ueber-mich">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Über mich</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Ich bin <strong>Ali Al-Maliki</strong>, 22 Jahre alt, aus Bonn. Nach meinem erfolgreichen IHK-Abschluss als Verkäufer mit <strong>84 Punkten</strong> möchte ich jetzt das machen, was mich wirklich antreibt: IT.</p>
+        <p>Ich habe mir meine Cloud- und Linux-Kenntnisse eigenständig erarbeitet – nicht durch Tutorials, sondern durch echte Projekte mit echten Fehlern. Der Atlas-Agent läuft heute 24/7 auf meiner EC2-Instanz.</p>
+        <p>Mein Ziel ist eine <strong>Ausbildung zum Fachinformatiker für Systemintegration</strong> – idealerweise verkürzt auf 2 bis 2,5 Jahre, da ich bereits einen anerkannten Berufsabschluss mitbringe.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>AWS Cloud Practitioner</strong>
+            <span>In Vorbereitung · 2026</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Atlas KI-Agent auf EC2 deployed</strong>
+            <span>April 2026</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>IHK-Abschluss Verkäufer – 84 Punkte (gut)</strong>
+            <span>Juni 2025 · Deichmann SE</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Berufsschule Abschluss</strong>
+            <span>Mai 2025 · BBW Koblenz</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>Realschulabschluss (FOR)</strong>
+            <span>2023 · GSR Bonn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Kontakt</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="contact-box">
+      <h3>Interesse an einer Zusammenarbeit?</h3>
+      <p>Ich freue mich über Ausbildungsangebote oder ein erstes Gespräch.</p>
+      <div class="contact-links">
+        <a href="mailto:almaliki.a@outlook.com" class="btn btn-primary">almaliki.a@outlook.com</a>
+        <a href="tel:+4917762567241" class="btn btn-outline">0177 6256724</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    Ali Al-Maliki · Bonn · 2026 &nbsp;·&nbsp; Gebaut mit HTML/CSS – kein Website-Builder
+  </div>
+</footer>
+
+</body>
+</html>
